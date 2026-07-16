@@ -1,65 +1,187 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, ShieldAlert } from "lucide-react";
+import { Container } from "@/components/Container";
+import { StatCard } from "@/components/StatCard";
+import { SectionHeading } from "@/components/SectionHeading";
+import { NewsCard } from "@/components/NewsCard";
+import { ProjectCard } from "@/components/ProjectCard";
+import { CTASection } from "@/components/CTASection";
+import { FaqSection } from "@/components/FaqSection";
+import { Badge } from "@/components/Badge";
+import { site, estatisticas, valores } from "@/data/site";
+import { atualizacoes } from "@/data/atualizacoes";
+import { projetos } from "@/data/projetos";
+import { faqGeral } from "@/data/faq";
 
-export default function Home() {
+export default function HomePage() {
+  const ultimasAtualizacoes = [...atualizacoes]
+    .sort((a, b) => (a.data < b.data ? 1 : -1))
+    .slice(0, 6);
+  const projetosDestaque = projetos.filter((p) => p.destaque).slice(0, 3);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      {/* HERO */}
+      <section className="bg-institutional-gradient relative overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-28">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-400/50 to-transparent"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+        <Container className="relative">
+          <div className="max-w-3xl">
+            <Badge variant="outline">
+              Mandato {site.legislatura} · {site.casaLegislativa}
+            </Badge>
+            <h1 className="font-display text-balance mt-6 text-4xl font-semibold text-white sm:text-6xl">
+              {site.nome}, {site.cargo.toLowerCase()} de {site.cidade}/{site.uf}
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-navy-100">
+              {site.slogan} Acompanhe aqui os projetos, fiscalizações e conquistas do mandato —
+              direto da fonte oficial, sem intermediários.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="/projetos"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-7 py-3.5 text-sm font-semibold text-navy-950 shadow-card transition-colors hover:bg-gold-400"
+              >
+                Ver projetos e atuação
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/denuncias"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                <ShieldAlert className="h-4 w-4" />
+                Fazer uma denúncia
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {estatisticas.map((stat) => (
+              <StatCard key={stat.rotulo} valor={stat.valor} rotulo={stat.rotulo} />
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* PAINEL DO MANDATO */}
+      <section className="py-16 sm:py-20">
+        <Container>
+          <SectionHeading
+            eyebrow="Painel do mandato"
+            title="As últimas movimentações, em tempo real"
+            description="Projetos protocolados, fiscalizações em andamento, agenda pública e repercussão na imprensa — tudo publicado assim que acontece."
+            action={
+              <Link
+                href="/projetos"
+                className="hidden shrink-0 items-center gap-1 text-sm font-semibold text-navy-800 hover:text-gold-600 sm:inline-flex"
+              >
+                Ver histórico completo
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            }
+          />
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {ultimasAtualizacoes.map((item) => (
+              <NewsCard key={item.slug} item={item} />
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* PROJETOS EM DESTAQUE */}
+      <section className="bg-cream-dark py-16 sm:py-20">
+        <Container>
+          <SectionHeading
+            eyebrow="Projetos e Atuação"
+            title="O que o mandato está entregando para Serra Alta"
+            description="Projetos de lei, requerimentos e conquistas organizados por tema e status de tramitação."
+            action={
+              <Link
+                href="/projetos"
+                className="hidden shrink-0 items-center gap-1 text-sm font-semibold text-navy-800 hover:text-gold-600 sm:inline-flex"
+              >
+                Ver todos os projetos
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            }
+          />
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {projetosDestaque.map((projeto) => (
+              <ProjectCard key={projeto.slug} projeto={projeto} />
+            ))}
+          </div>
+          <div className="mt-8 text-center sm:hidden">
+            <Link
+              href="/projetos"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-navy-800"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+              Ver todos os projetos
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/* VALORES */}
+      <section className="py-16 sm:py-20">
+        <Container>
+          <SectionHeading
+            eyebrow="Como este mandato trabalha"
+            title="Compromissos que orientam cada decisão"
+            align="center"
+          />
+          <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2">
+            {valores.map((valor) => (
+              <div
+                key={valor.titulo}
+                className="rounded-2xl border border-navy-950/8 bg-white p-6 shadow-card"
+              >
+                <h3 className="font-display text-lg font-semibold text-navy-950">{valor.titulo}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-navy-700/80">{valor.descricao}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* TEASER DENÚNCIAS */}
+      <section className="bg-navy-950 py-16 text-white sm:py-20">
+        <Container className="flex flex-col items-center gap-6 text-center">
+          <span className="inline-flex rounded-full bg-white/5 p-4 ring-1 ring-white/15">
+            <ShieldAlert className="h-7 w-7 text-gold-400" />
+          </span>
+          <SectionHeading
+            eyebrow="Canal de Denúncias"
+            title="Fiscalização ativa, com provas e vídeos oficiais"
+            description="Denúncias sobre obras, licitações e serviços públicos apuradas pelo mandato, com registro em vídeo e encaminhamento formal aos órgãos de controle."
+            align="center"
+            tone="dark"
+          />
+          <Link
+            href="/denuncias"
+            className="inline-flex items-center gap-2 rounded-full bg-gold-500 px-7 py-3.5 text-sm font-semibold text-navy-950 shadow-card transition-colors hover:bg-gold-400"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            Acessar o Canal de Denúncias
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </Container>
+      </section>
+
+      <FaqSection
+        title="Perguntas frequentes sobre o mandato"
+        description="Respostas diretas às dúvidas mais comuns dos moradores de Serra Alta sobre o vereador Carlos Andrade."
+        items={faqGeral}
+      />
+
+      <CTASection
+        eyebrow="Faça Parte"
+        title="Esse mandato é aberto — e precisa de você"
+        description="Filie-se ao Partido Novo Horizonte, entre nos grupos oficiais de WhatsApp por bairro e ajude a fiscalizar Serra Alta de perto."
+        primary={{ href: "/faca-parte", label: "Quero fazer parte" }}
+        secondary={{ href: site.whatsappPrincipal, label: "Falar no WhatsApp", external: true }}
+      />
+    </>
   );
 }

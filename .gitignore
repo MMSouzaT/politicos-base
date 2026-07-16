@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# editor / os
+.vscode/
+.idea/
+Thumbs.db
+
+# local docs (not needed in the repo)
+docs/RODANDO_LOCALMENTE.md
