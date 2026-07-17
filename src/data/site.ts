@@ -19,8 +19,17 @@ export const site = {
   telefone: "(35) 3221-4090",
   whatsappPrincipal: "https://wa.me/5535999990000",
   slogan: "Mandato aberto. Prestação de contas real.",
+  bordao: "Vamos juntos mudar Serra Alta!",
   descricaoCurta:
     "Site oficial do vereador Carlos Andrade (PNH) em Serra Alta/MG: projetos de lei, requerimentos, fiscalizações e canal direto com o mandato.",
+  fotos: {
+    hero: "/imagens/politico.avif" as string | null,
+    retrato: "/imagens/politico.avif" as string | null,
+  },
+  video: {
+    src: "/imagens/proposta.mp4",
+    poster: "/imagens/proposta-poster.avif",
+  },
   redes: {
     instagram: "https://instagram.com/carlosandrade.oficial",
     facebook: "https://facebook.com/carlosandrade.oficial",

@@ -3,7 +3,7 @@ import { CalendarDays, Landmark, Mail, MapPin, Phone, Vote } from "lucide-react"
 import { Container } from "@/components/Container";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
-import { PortraitPlaceholder } from "@/components/PortraitPlaceholder";
+import { PersonPhoto } from "@/components/PersonPhoto";
 import { Timeline } from "@/components/Timeline";
 import { CTASection } from "@/components/CTASection";
 import { JsonLd } from "@/components/JsonLd";
@@ -46,7 +46,11 @@ export default function QuemSouPage() {
       <section className="py-16 sm:py-20">
         <Container className="grid grid-cols-1 gap-12 lg:grid-cols-5">
           <div className="lg:col-span-2">
-            <PortraitPlaceholder />
+            <PersonPhoto
+              src={site.fotos.retrato}
+              alt={`Retrato de ${site.nomeCompleto}`}
+              initials="CA"
+            />
           </div>
 
           <div className="lg:col-span-3">
@@ -58,21 +62,24 @@ export default function QuemSouPage() {
             </h2>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-navy-700/85">
               <p>
-                {site.nomeCompleto} nasceu e cresceu no bairro Jardim das Acácias, em{" "}
-                {site.cidade}/{site.uf}. Formado em Administração Pública, começou sua atuação
-                política ainda como líder da associação de moradores do bairro, cobrando
-                saneamento básico e iluminação para a região.
+                Nasci e cresci no bairro Jardim das Acácias, em {site.cidade}/{site.uf}, filho de
+                gente que sempre acreditou que bairro se cuida com presença, não só com discurso.
+                Formado em Administração Pública, aprendi política de verdade tocando de porta em
+                porta a associação de moradores, cobrando saneamento básico e iluminação para a
+                nossa região.
               </p>
               <p>
-                Eleito {site.cargo.toLowerCase()} em 2020, construiu um mandato reconhecido pela
-                proximidade com a população e pela fiscalização rigorosa de obras e contratos
-                públicos — reunindo {site.mandatosAnteriores === 1 ? "um mandato anterior" : `${site.mandatosAnteriores} mandatos anteriores`}{" "}
-                de atuação contínua antes da reeleição para o ciclo {site.legislatura}.
+                Fui eleito {site.cargo.toLowerCase()} em 2020 e, desde então, construí um mandato
+                que se orgulha da proximidade com a população e da fiscalização rigorosa de obras
+                e contratos públicos —{" "}
+                {site.mandatosAnteriores === 1 ? "um mandato anterior" : `${site.mandatosAnteriores} mandatos anteriores`}{" "}
+                de trabalho contínuo até a reeleição para o ciclo {site.legislatura}.
               </p>
               <p>
-                Hoje, seu gabinete funciona com portas abertas: agenda pública mensal em todos os
+                Hoje meu gabinete funciona de portas abertas: agenda pública mensal em todos os
                 bairros da cidade, prestação de contas trimestral e resposta garantida a toda
-                mensagem recebida pelos canais oficiais.
+                mensagem que chega pelos canais oficiais. Se você tem uma ideia, uma dúvida ou uma
+                cobrança, quero ouvir.
               </p>
             </div>
 

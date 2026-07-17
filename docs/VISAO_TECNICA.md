@@ -122,7 +122,7 @@ Todos os campos de data são strings ISO (`"2026-07-08"`); a formatação para p
 | `StepsList` / `Timeline` | Server | Listas numeradas/linha do tempo (usadas em Faça Parte, Denúncias, Quem Sou) |
 | `StatCard` | Server | Card de estatística numérica (usado na home) |
 | `Monogram` | Server | Iniciais "CA" em círculo — usado como placeholder de logo/avatar |
-| `PortraitPlaceholder` | Server | Placeholder de foto oficial (página Quem Sou) |
+| `PersonPhoto` | Server | Foto oficial (home e página Quem Sou), com placeholder estilizado enquanto `site.fotos` estiver vazio |
 | `BrandIcons` | Server | Ícones SVG de marcas (Instagram, WhatsApp, TikTok, X etc. — não disponíveis no `lucide-react`) |
 | `JsonLd` | Server | Serializa e injeta `<script type="application/ld+json">` com escape de `<` para evitar injeção de HTML |
 

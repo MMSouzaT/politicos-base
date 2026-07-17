@@ -8,6 +8,7 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { CTASection } from "@/components/CTASection";
 import { FaqSection } from "@/components/FaqSection";
 import { Badge } from "@/components/Badge";
+import { PersonPhoto } from "@/components/PersonPhoto";
 import { site, estatisticas, valores } from "@/data/site";
 import { atualizacoes } from "@/data/atualizacoes";
 import { projetos } from "@/data/projetos";
@@ -27,17 +28,21 @@ export default function HomePage() {
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-400/50 to-transparent"
         />
-        <Container className="relative">
-          <div className="max-w-3xl">
+        <Container className="relative grid grid-cols-1 items-center gap-12 lg:grid-cols-5">
+          <div className="lg:col-span-3">
             <Badge variant="outline">
               Mandato {site.legislatura} · {site.casaLegislativa}
             </Badge>
-            <h1 className="font-display text-balance mt-6 text-4xl font-semibold text-white sm:text-6xl">
+            <p className="font-display mt-5 text-lg font-semibold text-gold-400 sm:text-xl">
+              {site.bordao}
+            </p>
+            <h1 className="font-display text-balance mt-3 text-4xl font-semibold text-white sm:text-6xl">
               {site.nome}, {site.cargo.toLowerCase()} de {site.cidade}/{site.uf}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-navy-100">
-              {site.slogan} Acompanhe aqui os projetos, fiscalizações e conquistas do mandato —
-              direto da fonte oficial, sem intermediários.
+              Serra Alta é a minha casa, e cuidar dela lado a lado com você é o que dá sentido a
+              esse mandato. {site.slogan} Aqui você acompanha de perto cada projeto, cada
+              fiscalização e cada conquista — direto da fonte, sem intermediário.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
@@ -57,10 +62,22 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {estatisticas.map((stat) => (
-              <StatCard key={stat.rotulo} valor={stat.valor} rotulo={stat.rotulo} />
-            ))}
+          <div className="lg:col-span-2">
+            <PersonPhoto
+              src={site.fotos.hero}
+              alt={`${site.nome}, ${site.cargo.toLowerCase()} de ${site.cidade}/${site.uf}`}
+              initials="CA"
+              className="max-w-sm lg:mx-auto"
+              priority
+            />
+          </div>
+
+          <div className="lg:col-span-5 lg:mt-4">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              {estatisticas.map((stat) => (
+                <StatCard key={stat.rotulo} valor={stat.valor} rotulo={stat.rotulo} />
+              ))}
+            </div>
           </div>
         </Container>
       </section>
@@ -120,6 +137,29 @@ export default function HomePage() {
               Ver todos os projetos
               <ArrowUpRight className="h-4 w-4" />
             </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/* VÍDEO — ATUAÇÃO EM SEGURANÇA */}
+      <section className="py-16 sm:py-20">
+        <Container>
+          <SectionHeading
+            eyebrow="Direto do gabinete"
+            title="Um recado sobre a atuação em segurança pública"
+            description="Em poucos minutos, veja o que o mandato tem feito para reforçar a segurança nos bairros de Serra Alta."
+            align="center"
+          />
+          <div className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-3xl shadow-card-hover">
+            <video
+              className="w-full"
+              controls
+              preload="metadata"
+              poster={site.video.poster}
+            >
+              <source src={site.video.src} type="video/mp4" />
+              Seu navegador não suporta a reprodução de vídeo.
+            </video>
           </div>
         </Container>
       </section>
