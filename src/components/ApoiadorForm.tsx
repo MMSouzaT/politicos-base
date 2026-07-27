@@ -41,7 +41,7 @@ export function ApoiadorForm() {
             type="text"
             value={bairro}
             onChange={(e) => setBairro(e.target.value)}
-            placeholder="Onde você mora em Serra Alta"
+            placeholder="Onde você mora em Lauro de Freitas"
             className="rounded-lg border border-navy-950/15 px-4 py-2.5 text-sm text-navy-950 outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/30"
           />
         </label>

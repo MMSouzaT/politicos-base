@@ -62,7 +62,7 @@ export default function QuemSouPage() {
             </h2>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-navy-700/85">
               <p>
-                Nasci e cresci no bairro Jardim das Acácias, em {site.cidade}/{site.uf}, filho de
+                Nasci e cresci no bairro Portão, em {site.cidade}/{site.uf}, filho de
                 gente que sempre acreditou que bairro se cuida com presença, não só com discurso.
                 Formado em Administração Pública, aprendi política de verdade tocando de porta em
                 porta a associação de moradores, cobrando saneamento básico e iluminação para a
@@ -128,7 +128,7 @@ export default function QuemSouPage() {
         <Container>
           <SectionHeading
             eyebrow="Trajetória"
-            title="Uma caminhada de compromisso com Serra Alta"
+            title="Uma caminhada de compromisso com Lauro de Freitas"
           />
           <div className="mt-10">
             <Timeline items={trajetoria} />

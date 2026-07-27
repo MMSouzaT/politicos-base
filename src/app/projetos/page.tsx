@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { Container } from "@/components/Container";
+import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectsFilter } from "@/components/ProjectsFilter";
+import { MapaConquistas } from "@/components/MapaConquistas";
 import { CTASection } from "@/components/CTASection";
 import { JsonLd } from "@/components/JsonLd";
 import { projetos, temas, tipos } from "@/data/projetos";
+import { bairros } from "@/data/bairros";
 import { estatisticas, site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -50,7 +53,7 @@ export default function ProjetosPage() {
       <PageHero
         eyebrow="Projetos e Atuação"
         title="Cada projeto, requerimento e conquista — documentado e público"
-        description="Filtre por tipo ou tema para acompanhar exatamente o que este mandato está fazendo por Serra Alta, com status de tramitação sempre atualizado."
+        description="Filtre por tipo ou tema para acompanhar exatamente o que este mandato está fazendo por Lauro de Freitas, com status de tramitação sempre atualizado."
       >
         <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {estatisticas.map((stat) => (
@@ -64,6 +67,19 @@ export default function ProjetosPage() {
           ))}
         </div>
       </PageHero>
+
+      <section className="bg-cream-dark py-16 sm:py-20">
+        <Container>
+          <SectionHeading
+            eyebrow="Mapa de Conquistas"
+            title="O que já chegou em cada bairro"
+            description="Clique em um bairro do mapa para ver os projetos, requerimentos e conquistas já destinados àquela região."
+          />
+          <div className="mt-10">
+            <MapaConquistas bairros={bairros} projetos={projetos} />
+          </div>
+        </Container>
+      </section>
 
       <section className="py-16 sm:py-20">
         <Container>

@@ -8,7 +8,7 @@
 
 Um **modelo (template) de site institucional para mandato eletivo** — no caso de demonstração,
 o mandato fictício do vereador **Carlos Andrade**, do **Partido Novo Horizonte (PNH)**, em
-**Serra Alta/MG**.
+**Lauro de Freitas/BA**.
 
 Todo o conteúdo (nome, biografia, projetos de lei, denúncias, estatísticas, contatos, redes
 sociais) é **fictício**, criado apenas para mostrar a estrutura, o padrão visual e o nível de
@@ -95,7 +95,7 @@ para assistentes de IA que respondem perguntas sobre o mandato:
   fiquem com uma prévia visual consistente ao serem compartilhados no WhatsApp, Instagram etc.
 
 Na prática, isso significa que quando um eleitor pergunta a um assistente de IA "quem é o
-vereador Carlos Andrade" ou "como denunciar uma obra parada em Serra Alta", a resposta tem mais
+vereador Carlos Andrade" ou "como denunciar uma obra parada em Lauro de Freitas", a resposta tem mais
 chance de vir baseada nas informações oficiais deste site.
 
 ## Modelo de conteúdo

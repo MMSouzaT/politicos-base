@@ -9,7 +9,7 @@ export const faqGeral: FaqItem[] = [
   {
     pergunta: "Quem é o vereador Carlos Andrade?",
     resposta:
-      "Carlos Eduardo Andrade é vereador de Serra Alta/MG pelo Partido Novo Horizonte (PNH), eleito para o mandato 2025–2028. Atua principalmente em saúde, infraestrutura e fiscalização de obras e contratos públicos.",
+      "Carlos Eduardo Andrade é vereador de Lauro de Freitas/BA pelo Partido Novo Horizonte (PNH), eleito para o mandato 2025–2028. Atua principalmente em saúde, infraestrutura e fiscalização de obras e contratos públicos.",
   },
   {
     pergunta: "Qual o número de urna do vereador Carlos Andrade?",

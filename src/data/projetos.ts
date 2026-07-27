@@ -11,6 +11,7 @@ export type Projeto = {
   status: StatusProjeto;
   tema: string;
   destaque?: boolean;
+  bairro?: string; // slug de um bairro em src/data/bairros.ts, quando o projeto é localizado
 };
 
 export const projetos: Projeto[] = [
@@ -20,11 +21,12 @@ export const projetos: Projeto[] = [
     tipo: "Projeto de Lei",
     titulo: "Amplia o transporte escolar para comunidades rurais",
     resumo:
-      "Cria duas novas rotas de transporte escolar para atender estudantes dos bairros Capão Bonito e Serra do Facão, reduzindo o tempo médio de deslocamento em 40 minutos.",
+      "Cria duas novas rotas de transporte escolar para atender estudantes de Quingoma e Caji, reduzindo o tempo médio de deslocamento em 40 minutos.",
     data: "2026-06-24",
     status: "Em tramitação",
     tema: "Educação",
     destaque: true,
+    bairro: "quingoma",
   },
   {
     slug: "req-089-2026-auditoria-viaduto-norte",
@@ -37,18 +39,20 @@ export const projetos: Projeto[] = [
     status: "Protocolado",
     tema: "Infraestrutura",
     destaque: true,
+    bairro: "itinga",
   },
   {
     slug: "ind-140-2026-reforma-ubs-jardim-acacias",
     numero: "IND 140/2026",
     tipo: "Conquista",
-    titulo: "Reforma da UBS do Jardim das Acácias",
+    titulo: "Reforma da UBS do Portão",
     resumo:
       "Indicação aprovada por unanimidade para reforma emergencial da unidade de saúde que atende mais de 8 mil moradores da região.",
     data: "2026-07-08",
     status: "Aprovado",
     tema: "Saúde",
     destaque: true,
+    bairro: "portao",
   },
   {
     slug: "pl-004-2026-meia-entrada-eventos-municipais",
@@ -82,6 +86,7 @@ export const projetos: Projeto[] = [
     data: "2025-09-30",
     status: "Sancionado",
     tema: "Infraestrutura",
+    bairro: "centro",
   },
   {
     slug: "ind-098-2025-ciclovia-avenida-brasil",
@@ -89,10 +94,11 @@ export const projetos: Projeto[] = [
     tipo: "Indicação",
     titulo: "Construção de ciclovia na Avenida Brasil",
     resumo:
-      "Propõe a criação de 3,2 km de ciclovia ligando o centro ao bairro Vila Progresso, conectando-se ao plano municipal de mobilidade.",
+      "Propõe a criação de 3,2 km de ciclovia ligando o Centro a Vilas do Atlântico, conectando-se ao plano municipal de mobilidade.",
     data: "2025-08-19",
     status: "Em tramitação",
     tema: "Mobilidade",
+    bairro: "vilas-do-atlantico",
   },
   {
     slug: "pl-045-2025-conselho-fiscalizacao-obras",

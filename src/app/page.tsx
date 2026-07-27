@@ -5,6 +5,7 @@ import { StatCard } from "@/components/StatCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { NewsCard } from "@/components/NewsCard";
 import { ProjectCard } from "@/components/ProjectCard";
+import { BlogCard } from "@/components/BlogCard";
 import { CTASection } from "@/components/CTASection";
 import { FaqSection } from "@/components/FaqSection";
 import { Badge } from "@/components/Badge";
@@ -12,6 +13,7 @@ import { PersonPhoto } from "@/components/PersonPhoto";
 import { site, estatisticas, valores } from "@/data/site";
 import { atualizacoes } from "@/data/atualizacoes";
 import { projetos } from "@/data/projetos";
+import { blogPosts } from "@/data/blog";
 import { faqGeral } from "@/data/faq";
 
 export default function HomePage() {
@@ -19,6 +21,7 @@ export default function HomePage() {
     .sort((a, b) => (a.data < b.data ? 1 : -1))
     .slice(0, 6);
   const projetosDestaque = projetos.filter((p) => p.destaque).slice(0, 3);
+  const ultimosPosts = [...blogPosts].sort((a, b) => (a.data < b.data ? 1 : -1)).slice(0, 3);
 
   return (
     <>
@@ -40,7 +43,7 @@ export default function HomePage() {
               {site.nome}, {site.cargo.toLowerCase()} de {site.cidade}/{site.uf}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-navy-100">
-              Serra Alta é a minha casa, e cuidar dela lado a lado com você é o que dá sentido a
+              Lauro de Freitas é a minha casa, e cuidar dela lado a lado com você é o que dá sentido a
               esse mandato. {site.slogan} Aqui você acompanha de perto cada projeto, cada
               fiscalização e cada conquista — direto da fonte, sem intermediário.
             </p>
@@ -112,7 +115,7 @@ export default function HomePage() {
         <Container>
           <SectionHeading
             eyebrow="Projetos e Atuação"
-            title="O que o mandato está entregando para Serra Alta"
+            title="O que o mandato está entregando para Lauro de Freitas"
             description="Projetos de lei, requerimentos e conquistas organizados por tema e status de tramitação."
             action={
               <Link
@@ -141,13 +144,44 @@ export default function HomePage() {
         </Container>
       </section>
 
+      {/* BLOG DO MANDATO */}
+      <section className="py-16 sm:py-20">
+        <Container>
+          <SectionHeading
+            eyebrow="Blog do Mandato"
+            title="Bastidores, opiniões e explicações direto do gabinete"
+            description="Textos em primeira pessoa sobre os projetos, o processo legislativo e o dia a dia do mandato."
+            action={
+              <Link
+                href="/blog"
+                className="hidden shrink-0 items-center gap-1 text-sm font-semibold text-navy-800 hover:text-gold-600 sm:inline-flex"
+              >
+                Ver todos os posts
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            }
+          />
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {ultimosPosts.map((post) => (
+              <BlogCard key={post.slug} post={post} />
+            ))}
+          </div>
+          <div className="mt-8 text-center sm:hidden">
+            <Link href="/blog" className="inline-flex items-center gap-1 text-sm font-semibold text-navy-800">
+              Ver todos os posts
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </Container>
+      </section>
+
       {/* VÍDEO — ATUAÇÃO EM SEGURANÇA */}
       <section className="py-16 sm:py-20">
         <Container>
           <SectionHeading
             eyebrow="Direto do gabinete"
             title="Um recado sobre a atuação em segurança pública"
-            description="Em poucos minutos, veja o que o mandato tem feito para reforçar a segurança nos bairros de Serra Alta."
+            description="Em poucos minutos, veja o que o mandato tem feito para reforçar a segurança nos bairros de Lauro de Freitas."
             align="center"
           />
           <div className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-3xl shadow-card-hover">
@@ -211,14 +245,14 @@ export default function HomePage() {
 
       <FaqSection
         title="Perguntas frequentes sobre o mandato"
-        description="Respostas diretas às dúvidas mais comuns dos moradores de Serra Alta sobre o vereador Carlos Andrade."
+        description="Respostas diretas às dúvidas mais comuns dos moradores de Lauro de Freitas sobre o vereador Carlos Andrade."
         items={faqGeral}
       />
 
       <CTASection
         eyebrow="Faça Parte"
         title="Esse mandato é aberto — e precisa de você"
-        description="Filie-se ao Partido Novo Horizonte, entre nos grupos oficiais de WhatsApp por bairro e ajude a fiscalizar Serra Alta de perto."
+        description="Filie-se ao Partido Novo Horizonte, entre nos grupos oficiais de WhatsApp por bairro e ajude a fiscalizar Lauro de Freitas de perto."
         primary={{ href: "/faca-parte", label: "Quero fazer parte" }}
         secondary={{ href: site.whatsappPrincipal, label: "Falar no WhatsApp", external: true }}
       />

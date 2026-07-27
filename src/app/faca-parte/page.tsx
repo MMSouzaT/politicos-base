@@ -74,7 +74,7 @@ export default function FacaPartePage() {
     <>
       <PageHero
         eyebrow="Faça Parte"
-        title="Esse mandato é feito com a comunidade de Serra Alta"
+        title="Esse mandato é feito com a comunidade de Lauro de Freitas"
         description="Escolha como quer contribuir: filiando-se ao partido, sendo voluntário ou simplesmente acompanhando de perto pelos grupos oficiais."
       />
 

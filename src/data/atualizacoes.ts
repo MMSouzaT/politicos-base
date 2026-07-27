@@ -8,8 +8,8 @@ export type Atualizacao = {
 
 export const atualizacoes: Atualizacao[] = [
   {
-    slug: "reforma-ubs-jardim-acacias",
-    titulo: "Aprovada indicação para reforma da UBS do Jardim das Acácias",
+    slug: "reforma-ubs-portao",
+    titulo: "Aprovada indicação para reforma da UBS do Portão",
     resumo:
       "Câmara aprova por unanimidade indicação do vereador Carlos Andrade para reforma emergencial da unidade de saúde, atendendo mais de 8 mil moradores.",
     data: "2026-07-08",
@@ -27,7 +27,7 @@ export const atualizacoes: Atualizacao[] = [
     slug: "pl-transporte-escolar-rural",
     titulo: "Novo projeto de lei amplia transporte escolar na zona rural",
     resumo:
-      "PL protocolado propõe duas novas rotas de transporte escolar para atender comunidades rurais dos bairros Capão Bonito e Serra do Facão.",
+      "PL protocolado propõe duas novas rotas de transporte escolar para atender comunidades rurais de Quingoma e Caji.",
     data: "2026-06-24",
     categoria: "Projeto",
   },
@@ -40,10 +40,10 @@ export const atualizacoes: Atualizacao[] = [
     categoria: "Agenda",
   },
   {
-    slug: "entrevista-radio-serra-alta",
+    slug: "entrevista-radio-lauro",
     titulo: "Vereador concede entrevista sobre fiscalização de licitações",
     resumo:
-      "Em entrevista à Rádio Serra Alta FM, o mandato detalhou o andamento das denúncias sobre o contrato de coleta de lixo.",
+      "Em entrevista à Rádio Lauro FM, o mandato detalhou o andamento das denúncias sobre o contrato de coleta de lixo.",
     data: "2026-06-10",
     categoria: "Imprensa",
   },

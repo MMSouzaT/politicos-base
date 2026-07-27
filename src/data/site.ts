@@ -6,22 +6,22 @@ export const site = {
   nome: "Carlos Andrade",
   nomeCompleto: "Carlos Eduardo Andrade",
   cargo: "Vereador",
-  casaLegislativa: "Câmara Municipal de Serra Alta",
-  cidade: "Serra Alta",
-  estado: "Minas Gerais",
-  uf: "MG",
+  casaLegislativa: "Câmara Municipal de Lauro de Freitas",
+  cidade: "Lauro de Freitas",
+  estado: "Bahia",
+  uf: "BA",
   partido: "Partido Novo Horizonte",
   partidoSigla: "PNH",
   numeroUrna: "45.123",
   legislatura: "2025–2028",
   mandatosAnteriores: 1,
   email: "gabinete@carlosandrade.com.br",
-  telefone: "(35) 3221-4090",
-  whatsappPrincipal: "https://wa.me/5535999990000",
+  telefone: "(71) 3221-4090",
+  whatsappPrincipal: "https://wa.me/5571999990000",
   slogan: "Mandato aberto. Prestação de contas real.",
-  bordao: "Vamos juntos mudar Serra Alta!",
+  bordao: "Vamos juntos mudar Lauro de Freitas!",
   descricaoCurta:
-    "Site oficial do vereador Carlos Andrade (PNH) em Serra Alta/MG: projetos de lei, requerimentos, fiscalizações e canal direto com o mandato.",
+    "Site oficial do vereador Carlos Andrade (PNH) em Lauro de Freitas/BA: projetos de lei, requerimentos, fiscalizações e canal direto com o mandato.",
   fotos: {
     hero: "/imagens/politico.avif" as string | null,
     retrato: "/imagens/politico.avif" as string | null,
@@ -56,7 +56,7 @@ export const valores: ValorMandato[] = [
   {
     titulo: "Presença no bairro",
     descricao:
-      "Agenda mensal de visitas aos 18 bairros de Serra Alta, com reuniões abertas de prestação de contas.",
+      "Agenda mensal de visitas aos 19 bairros de Lauro de Freitas, com reuniões abertas de prestação de contas.",
   },
   {
     titulo: "Fiscalização ativa",
@@ -87,13 +87,13 @@ export const trajetoria: MarcoTrajetoria[] = [
     ano: "2013–2020",
     titulo: "Atuação comunitária",
     descricao:
-      "Fundador da associação de bairro do Jardim das Acácias, atuando na articulação por saneamento básico e iluminação pública na região.",
+      "Fundador da associação de bairro do Portão, atuando na articulação por saneamento básico e iluminação pública na região.",
   },
   {
     ano: "2020",
     titulo: "Primeira eleição",
     descricao:
-      "Eleito vereador de Serra Alta com foco em saúde e infraestrutura, iniciando o mandato 2021–2024.",
+      "Eleito vereador de Lauro de Freitas com foco em saúde e infraestrutura, iniciando o mandato 2021–2024.",
   },
   {
     ano: "2021–2024",
@@ -105,7 +105,7 @@ export const trajetoria: MarcoTrajetoria[] = [
     ano: "2024",
     titulo: "Reeleição",
     descricao:
-      "Reeleito com aumento de votos em 16 dos 18 bairros da cidade, iniciando o mandato 2025–2028.",
+      "Reeleito com aumento de votos em 17 dos 19 bairros da cidade, iniciando o mandato 2025–2028.",
   },
 ];
 
